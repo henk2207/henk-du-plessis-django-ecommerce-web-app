@@ -31,10 +31,10 @@ Create a MariaDB database named `reel_deals` with `CREATE DATABASE reel_deals;`.
 ```powershell
 python manage.py migrate
 python manage.py seed_demo
-python manage.py runserver
+python manage.py runserver 8010
 ```
 
-Open http://127.0.0.1:8000/. The seed command creates a sample vendor and a Reels and Line catalogue. You can also register your own buyer and vendor accounts.
+Open http://127.0.0.1:8010/. The seed command creates a sample vendor and a Reels and Line catalogue. You can also register your own buyer and vendor accounts.
 
 The `.env` file and virtual environment are excluded from GitHub. For a quick local check without MariaDB, set `$env:REEL_DEALS_USE_SQLITE='1'` before `migrate` or `test`; this selects SQLite. To return to MariaDB, run `Remove-Item Env:REEL_DEALS_USE_SQLITE`.
 
