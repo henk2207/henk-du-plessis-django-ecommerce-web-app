@@ -1,0 +1,40 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Reel Deals{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'marketplace/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'marketplace/products.css' %}?v=2">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="{% url 'product_list' %}" aria-label="Reel Deals home">
+        <img class="brand-logo" src="{% static 'p/logo-clean.png' %}" alt="">
+        <span>REEL DEALS</span>
+      </a>
+      <nav>
+        <a href="{% url 'product_list' %}">Shop</a>
+        {% if user.is_authenticated %}
+          {% if user.profile.role == "vendor" %}
+            <a href="{% url 'vendor_dashboard' %}">Vendor dashboard</a>
+          {% else %}
+            <a href="{% url 'cart' %}">Cart ({{ cart_count }})</a>
+          {% endif %}
+          <form class="inline" method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button>Log out</button>
+          </form>
+        {% else %}
+          <a href="{% url 'login' %}">Log in</a><a href="{% url 'register' %}">Register</a>
+        {% endif %}
+      </nav>
+    </header>
+    <main>
+      {% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer>Built for anglers, by anglers.</footer>
+  </body>
+</html>

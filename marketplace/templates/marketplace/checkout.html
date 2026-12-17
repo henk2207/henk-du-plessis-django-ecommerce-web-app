@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="form-card">
+    <h1>Confirm checkout</h1>
+    <p>Your invoice will be sent to {{ user.email }}.</p>
+    {% for item in items %}
+      <p>{{ item.product.name }} × {{ item.quantity }} — R{{ item.subtotal }}</p>
+    {% endfor %}
+    <h2>Total: R{{ total }}</h2>
+    <form method="post">
+      {% csrf_token %}
+      <button>Place order</button>
+    </form>
+  </section>
+{% endblock %}

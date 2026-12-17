@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="form-card">
+    <p class="eyebrow">TIGHT LINES</p>
+    <h1>Order #{{ order.pk }} confirmed</h1>
+    {% if email_sent %}
+      <p>Your cart is clear and an invoice was sent to {{ order.email }}.</p>
+    {% else %}
+      <p>Your cart is clear, but the invoice email could not be sent. Contact the shop with your order number.</p>
+    {% endif %}
+    <a class="button" href="{% url 'product_list' %}">Continue shopping</a>
+  </section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Fishing Gear | Reel Deals{% endblock %}
+{% block content %}
+  <section class="hero">
+    <p class="eyebrow">CAST FURTHER</p>
+    <h1>Fishing gear for every water.</h1>
+    <p>Shop reels and fishing line from independent vendors.</p>
+  </section>
+
+  <form class="filters" method="get">
+    <input type="search" name="q" value="{{ query }}" placeholder="Search products or stores" aria-label="Search products or stores">
+    <select name="category" aria-label="Product category">
+      <option value="">All categories</option>
+      {% for value, label in categories %}
+        <option value="{{ value }}"{% if selected_category == value %} selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <button>Search</button>
+  </form>
+
+  <div class="grid">
+    {% for product in products %}
+      <article class="card">
+        {% if product.image %}<img class="product-image" src="{% static product.image %}" alt="{{ product.name }}">{% endif %}
+        <span>{{ product.get_category_display }}</span>
+        <h2><a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a></h2>
+        <p>{{ product.description|truncatewords:20 }}</p>
+        <strong>R{{ product.price }}</strong>
+        <small>{{ product.store.name }} · {{ product.stock }} available</small>
+      </article>
+    {% empty %}
+      <p>No fishing gear matched your search.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

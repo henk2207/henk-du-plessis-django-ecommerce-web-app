@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Vendor Dashboard{% endblock %}
+{% block content %}
+  <div class="heading-row">
+    <div>
+      <p class="eyebrow">VENDOR</p>
+      <h1>Your tackle stores</h1>
+    </div>
+    <div>
+      <a class="button" href="{% url 'store_create' %}">New store</a> <a class="button" href="{% url 'product_create' %}">Add product</a>
+    </div>
+  </div>
+  {% for store in stores %}
+    <section class="panel">
+      <h2>{{ store.name }}</h2>
+      <p>{{ store.description }}</p>
+      <a href="{% url 'store_update' store.pk %}">Edit store</a> · <a href="{% url 'store_delete' store.pk %}">Delete store</a>
+      <table>
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>
+          </th>
+        </tr>
+        {% for product in store.products.all %}
+          <tr>
+            <td>{{ product.name }}</td>
+            <td>R{{ product.price }}</td>
+            <td>{{ product.stock }}</td>
+            <td>
+              <a href="{% url 'product_update' product.pk %}">Edit</a> · <a href="{% url 'product_delete' product.pk %}">Delete</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="4">No products yet.</td>
+          </tr>
+        {% endfor %}
+      </table>
+    </section>
+  {% empty %}
+    <p>Create your first fishing store to begin selling.</p>
+  {% endfor %}
+{% endblock %}

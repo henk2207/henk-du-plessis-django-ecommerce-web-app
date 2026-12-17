@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="form-card">
+    <h1>Reset your password</h1>
+    <p>Enter your account email to receive a five-minute reset link.</p>
+    <form method="post">
+      {% csrf_token %}{{ form.as_p }}<button>Send reset link</button>
+    </form>
+  </section>
+{% endblock %}

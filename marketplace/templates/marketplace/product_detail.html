@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ product.name }} | Reel Deals{% endblock %}
+{% block content %}
+  <a href="{% url 'product_list' %}">← Back to shop</a>
+  <section class="detail">
+    {% if product.image %}
+      <img class="detail-image" src="{% static product.image %}" alt="{{ product.name }}">
+    {% endif %}
+    <p class="eyebrow">{{ product.get_category_display }}</p>
+    <h1>{{ product.name }}</h1>
+    <p>{{ product.description }}</p>
+    <h2>R{{ product.price }}</h2>
+    <p>Sold by {{ product.store.name }} · {{ product.stock }} in stock</p>
+    {% if user.is_authenticated and user.profile.role == "buyer" %}
+      <form method="post" action="{% url 'add_to_cart' product.pk %}">
+        {% csrf_token %}
+        <input type="number" name="quantity" min="1" max="{{ product.stock }}" value="1">
+        <button>Add to cart</button>
+      </form>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Angler reviews</h2>
+    {% for review in product.reviews.all %}
+      <article class="review">
+        <strong>{{ review.rating }}/5 · {{ review.buyer.username }}</strong>
+        {% if review.is_verified %}<span class="verified">Verified purchase</span>{% else %}<span>Unverified review</span>{% endif %}
+        <p>{{ review.comment }}</p>
+      </article>
+    {% empty %}
+      <p>No reviews yet.</p>
+    {% endfor %}
+    {% if user.is_authenticated and user.profile.role == "buyer" %}
+      <h3>Leave or update your review</h3>
+      <form method="post" action="{% url 'review_create' product.pk %}">
+        {% csrf_token %}
+        {{ review_form.as_p }}
+        <button>Save review</button>
+      </form>
+    {% endif %}
+  </section>
+{% endblock %}
